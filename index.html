@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+</head>
+
+<body>
+  <div id="root"></div>
+  <script>
+    const { useState, useEffect, useRef } = React;
+    const WORDS = [{ en: "actor", de: "der Schauspieler" }, { en: "adjective", de: "das Adjektiv" }, { en: "adult", de: "der Erwachsene" }, { en: "afternoon", de: "der Nachmittag" }, { en: "air", de: "die Luft" }, { en: "airport", de: "der Flughafen" }, { en: "alive", de: "lebendig" }, { en: "animal", de: "das Tier" }, { en: "apartment", de: "die Wohnung" }, { en: "apple", de: "der Apfel" }, { en: "April", de: "April" }, { en: "arm", de: "der Arm" }, { en: "army", de: "die Armee" }, { en: "art", de: "die Kunst" }, { en: "artist", de: "der Künstler" }, { en: "attack (noun)", de: "der Angriff" }, { en: "August", de: "August" }, { en: "author (noun)", de: "der Autor" }, { en: "baby", de: "das Baby" }, { en: "back (body)", de: "der Rücken" }, { en: "back (direction)", de: "zurück" }, { en: "bad", de: "schlecht" }, { en: "bag (noun)", de: "die Tasche" }, { en: "ball", de: "der Ball" }, { en: "banana", de: "die Banane" }, { en: "band (music)", de: "die Band" }, { en: "bank", de: "die Bank" }, { en: "bar (location)", de: "die Bar" }, { en: "bathroom", de: "das Badezimmer" }, { en: "beach", de: "der Strand" }, { en: "beard", de: "der Bart" }, { en: "beat (verb)", de: "schlagen" }, { en: "beautiful", de: "schön" }, { en: "bed", de: "das Bett" }, { en: "bedroom", de: "das Schlafzimmer" }, { en: "beef", de: "das Rindfleisch" }, { en: "beer", de: "das Bier" }, { en: "bend (verb)", de: "biegen" }, { en: "beverage", de: "das Getränk" }, { en: "bicycle", de: "das Fahrrad" }, { en: "big / large", de: "groß" }, { en: "bill (noun)", de: "die Rechnung" }, { en: "billion", de: "die Milliarde" }, { en: "bird", de: "der Vogel" }, { en: "black", de: "schwarz" }, { en: "blind (adjective)", de: "blind" }, { en: "blood", de: "das Blut" }, { en: "blue", de: "blau" }, { en: "boat", de: "das Boot" }, { en: "body", de: "der Körper" }, { en: "bone", de: "der Knochen" }, { en: "book", de: "das Buch" }, { en: "bottle", de: "die Flasche" }, { en: "bottom", de: "der Boden / das Hinterteil" }, { en: "box (noun)", de: "die Schachtel / der Kasten" }, { en: "boy", de: "der Junge" }, { en: "brain", de: "das Gehirn" }, { en: "bread", de: "das Brot" }, { en: "break (verb)", de: "brechen" }, { en: "breakfast", de: "das Frühstück" }, { en: "bridge (noun)", de: "die Brücke" }, { en: "brother", de: "der Bruder" }, { en: "brown", de: "braun" }, { en: "build (verb)", de: "bauen" }, { en: "building", de: "das Gebäude" }, { en: "burn (verb)", de: "brennen" }, { en: "bus", de: "der Bus" }, { en: "buy (verb)", de: "kaufen" }, { en: "cake", de: "der Kuchen" }, { en: "call (verb)", de: "anrufen / nennen" }, { en: "camera", de: "die Kamera" }, { en: "camp (noun)", de: "das Camp / das Lager" }, { en: "car", de: "das Auto" }, { en: "card", de: "die Karte" }, { en: "carry (verb)", de: "tragen" }, { en: "cat", de: "die Katze" }, { en: "catch (verb)", de: "fangen" }, { en: "ceiling", de: "die Decke" }, { en: "cell phone", de: "das Handy" }, { en: "centimeter", de: "der Zentimeter" }, { en: "chair (noun)", de: "der Stuhl" }, { en: "cheap", de: "billig / günstig" }, { en: "cheese", de: "der Käse" }, { en: "chicken", de: "das Huhn / das Hähnchen" }, { en: "child", de: "das Kind" }, { en: "church", de: "die Kirche" }, { en: "circle (noun)", de: "der Kreis" }, { en: "city", de: "die Stadt" }, { en: "clay", de: "der Ton / der Lehm" }, { en: "clean (adjective)", de: "sauber" }, { en: "clean (verb)", de: "reinigen / putzen" }, { en: "clock", de: "die Uhr" }, { en: "close (verb)", de: "schließen" }, { en: "clothing", de: "die Kleidung" }, { en: "club (location)", de: "der Club" }, { en: "coat (noun)", de: "der Mantel" }, { en: "coffee", de: "der Kaffee" }, { en: "cold", de: "kalt" }, { en: "color (noun)", de: "die Farbe" }, { en: "computer", de: "der Computer" }, { en: "consonant", de: "der Konsonant / der Mitlaut" }, { en: "contract (noun)", de: "der Vertrag" }, { en: "cook (verb)", de: "kochen" }, { en: "cool (adjective)", de: "kühl" }, { en: "copper", de: "das Kupfer" }, { en: "corn", de: "der Mais" }, { en: "corner (noun)", de: "die Ecke" }, { en: "count (verb)", de: "zählen" }, { en: "country", de: "das Land" }, { en: "court", de: "das Gericht / der Platz" }, { en: "cow", de: "die Kuh" }, { en: "crowd (noun)", de: "die Menge" }, { en: "cry (verb)", de: "weinen" }, { en: "cup", de: "die Tasse" }, { en: "curved", de: "gebogen / kurvig" }, { en: "cut (verb)", de: "schneiden" }, { en: "dance (verb)", de: "tanzen" }, { en: "dark", de: "dunkel" }, { en: "date (May 7)", de: "das Datum" }, { en: "daughter", de: "die Tochter" }, { en: "day", de: "der Tag" }, { en: "dead", de: "tot" }, { en: "deaf", de: "taub" }, { en: "death", de: "der Tod" }, { en: "December", de: "Dezember" }, { en: "deep", de: "tief" }, { en: "diamond", de: "der Diamant" }, { en: "die (verb)", de: "sterben" }, { en: "dig (verb)", de: "graben" }, { en: "dinner", de: "das Abendessen" }, { en: "direction", de: "die Richtung" }, { en: "dirty", de: "schmutzig" }, { en: "disease", de: "die Krankheit" }, { en: "doctor", de: "der Arzt / der Doktor" }, { en: "dog", de: "der Hund" }, { en: "dollar", de: "der Dollar" }, { en: "door", de: "die Tür" }, { en: "dot", de: "der Punkt" }, { en: "down", de: "unten / nach unten" }, { en: "draw (verb)", de: "zeichnen" }, { en: "dream (noun)", de: "der Traum" }, { en: "dress (noun)", de: "das Kleid" }, { en: "drink (verb)", de: "trinken" }, { en: "drive (verb)", de: "fahren" }, { en: "drug (noun)", de: "das Medikament / die Droge" }, { en: "dry", de: "trocken" }, { en: "dust (noun)", de: "der Staub" }, { en: "ear", de: "das Ohr" }, { en: "Earth", de: "die Erde" }, { en: "east", de: "der Osten" }, { en: "eat (verb)", de: "essen" }, { en: "edge", de: "die Kante / der Rand" }, { en: "egg", de: "das Ei" }, { en: "eight", de: "acht" }, { en: "eighteen", de: "achtzehn" }, { en: "eighty", de: "achtzig" }, { en: "election", de: "die Wahl" }, { en: "electronics", de: "die Elektronik" }, { en: "eleven", de: "elf" }, { en: "energy", de: "die Energie" }, { en: "engine", de: "der Motor" }, { en: "evening", de: "der Abend" }, { en: "exercise (noun)", de: "die Übung / das Training" }, { en: "expensive", de: "teuer" }, { en: "explode (verb)", de: "explodieren" }, { en: "eye (noun)", de: "das Auge" }, { en: "face (noun)", de: "das Gesicht" }, { en: "fall (season)", de: "der Herbst" }, { en: "fall (verb)", de: "fallen" }, { en: "family", de: "die Familie" }, { en: "famous", de: "berühmt" }, { en: "fan (electric)", de: "der Ventilator" }, { en: "fan (sport)", de: "der Fan" }, { en: "farm (noun)", de: "der Bauernhof" }, { en: "fast", de: "schnell" }, { en: "father", de: "der Vater" }, { en: "February", de: "Februar" }, { en: "feed (verb)", de: "füttern" }, { en: "female", de: "weiblich" }, { en: "fifteen", de: "fünfzehn" }, { en: "fifth (5th)", de: "fünfte(r/s)" }, { en: "fifty", de: "fünfzig" }, { en: "fight (verb)", de: "kämpfen" }, { en: "find (verb)", de: "finden" }, { en: "finger", de: "der Finger" }, { en: "fire (noun)", de: "das Feuer" }, { en: "first (1st)", de: "erste(r/s)" }, { en: "fish (noun)", de: "der Fisch" }, { en: "five", de: "fünf" }, { en: "flat (adjective)", de: "flach" }, { en: "floor", de: "der Boden / die Etage" }, { en: "flower", de: "die Blume" }, { en: "fly (verb)", de: "fliegen" }, { en: "follow (verb)", de: "folgen" }, { en: "food", de: "das Essen / die Nahrung" }, { en: "foot (body part)", de: "der Fuß" }, { en: "foot (measurement)", de: "der Fuß (Maßeinheit)" }, { en: "forest", de: "der Wald" }, { en: "fork", de: "die Gabel" }, { en: "forty", de: "vierzig" }, { en: "four", de: "vier" }, { en: "fourteen", de: "vierzehn" }, { en: "fourth (4th)", de: "vierte(r/s)" }, { en: "Friday", de: "Freitag" }, { en: "friend", de: "der Freund / die Freundin" }, { en: "front", de: "die Vorderseite / vorne" }, { en: "game", de: "das Spiel" }, { en: "garden", de: "der Garten" }, { en: "gasoline", de: "das Benzin" }, { en: "gift", de: "das Geschenk" }, { en: "girl", de: "das Mädchen" }, { en: "glass", de: "das Glas" }, { en: "go (verb)", de: "gehen" }, { en: "God", de: "Gott" }, { en: "gold", de: "das Gold" }, { en: "good", de: "gut" }, { en: "grandfather", de: "der Großvater / der Opa" }, { en: "grandmother", de: "die Großmutter / die Oma" }, { en: "grass", de: "das Gras" }, { en: "gray", de: "grau" }, { en: "green", de: "grün" }, { en: "ground", de: "der Boden" }, { en: "grow (verb)", de: "wachsen" }, { en: "gun", de: "die Waffe / die Pistole" }, { en: "hair", de: "das Haar / die Haare" }, { en: "half", de: "halb / die Hälfte" }, { en: "hand", de: "die Hand" }, { en: "hang (verb)", de: "hängen" }, { en: "happy", de: "glücklich / froh" }, { en: "hard", de: "hart / schwer" }, { en: "hat", de: "der Hut" }, { en: "he", de: "er" }, { en: "head", de: "der Kopf" }, { en: "healthy", de: "gesund" }, { en: "hear (a sound)", de: "hören" }, { en: "heart", de: "das Herz" }, { en: "heat (noun)", de: "die Hitze / die Wärme" }, { en: "heaven", de: "der Himmel / das Paradies" }, { en: "heavy", de: "schwer" }, { en: "hell", de: "die Hölle" }, { en: "high", de: "hoch" }, { en: "hill", de: "der Hügel" }, { en: "hole", de: "das Loch" }, { en: "horse", de: "das Pferd" }, { en: "hospital", de: "das Krankenhaus" }, { en: "hot", de: "heiß" }, { en: "hotel", de: "das Hotel" }, { en: "hour", de: "die Stunde" }, { en: "house", de: "das Haus" }, { en: "human", de: "der Mensch / menschlich" }, { en: "hundred", de: "hundert" }, { en: "husband", de: "der Ehemann / der Mann" }, { en: "I", de: "ich" }, { en: "ice", de: "das Eis" }, { en: "image", de: "das Bild / das Image" }, { en: "inch", de: "der Zoll" }, { en: "injury", de: "die Verletzung" }, { en: "inside", de: "innen / drinnen" }, { en: "instrument (musical)", de: "das Instrument" }, { en: "island", de: "die Insel" }, { en: "it", de: "es" }, { en: "January", de: "Januar" }, { en: "job", de: "der Job / die Stelle" }, { en: "juice", de: "der Saft" }, { en: "July", de: "Juli" }, { en: "jump (verb)", de: "springen" }, { en: "June", de: "Juni" }, { en: "key", de: "der Schlüssel" }, { en: "kill (verb)", de: "töten" }, { en: "kilogram", de: "das Kilogramm" }, { en: "king", de: "der König" }, { en: "kiss (verb)", de: "küssen" }, { en: "kitchen", de: "die Küche" }, { en: "knee", de: "das Knie" }, { en: "knife", de: "das Messer" }, { en: "lake", de: "der See" }, { en: "lamp", de: "die Lampe" }, { en: "laptop", de: "der Laptop" }, { en: "laugh (verb)", de: "lachen" }, { en: "lawyer", de: "der Anwalt / die Anwältin" }, { en: "leaf", de: "das Blatt" }, { en: "learn (verb)", de: "lernen" }, { en: "left (direction)", de: "links" }, { en: "leg", de: "das Bein" }, { en: "lemon", de: "die Zitrone" }, { en: "letter", de: "der Brief / der Buchstabe" }, { en: "library", de: "die Bibliothek" }, { en: "lie down (verb)", de: "sich hinlegen / liegen" }, { en: "lift (verb)", de: "heben" }, { en: "light (not dark)", de: "hell" }, { en: "light (not heavy)", de: "leicht" }, { en: "light (noun)", de: "das Licht" }, { en: "lip", de: "die Lippe" }, { en: "listen (verb)", de: "zuhören / hören" }, { en: "location", de: "der Ort / die Lage" }, { en: "lock (noun)", de: "das Schloss" }, { en: "long", de: "lang" }, { en: "loose", de: "locker" }, { en: "lose (verb)", de: "verlieren" }, { en: "loud", de: "laut" }, { en: "love (verb)", de: "lieben" }, { en: "low", de: "niedrig / tief" }, { en: "lunch", de: "das Mittagessen" }, { en: "magazine", de: "die Zeitschrift" }, { en: "male", de: "männlich" }, { en: "man", de: "der Mann" }, { en: "manager", de: "der Manager / der Leiter" }, { en: "map", de: "die Karte / der Stadtplan" }, { en: "March", de: "März" }, { en: "market", de: "der Markt" }, { en: "marriage", de: "die Ehe / die Heirat" }, { en: "marry (verb)", de: "heiraten" }, { en: "material", de: "das Material" }, { en: "May", de: "Mai" }, { en: "mean (not nice)", de: "gemein / böse" }, { en: "medicine", de: "das Medikament / die Medizin" }, { en: "melt (verb)", de: "schmelzen" }, { en: "metal", de: "das Metall" }, { en: "meter", de: "der Meter" }, { en: "milk", de: "die Milch" }, { en: "million", de: "die Million" }, { en: "minute", de: "die Minute" }, { en: "mix / stir (verb)", de: "mischen / rühren" }, { en: "Monday", de: "Montag" }, { en: "money", de: "das Geld" }, { en: "month", de: "der Monat" }, { en: "moon", de: "der Mond" }, { en: "morning", de: "der Morgen" }, { en: "mother", de: "die Mutter" }, { en: "mountain", de: "der Berg" }, { en: "mouse", de: "die Maus" }, { en: "mouth", de: "der Mund" }, { en: "movie", de: "der Film" }, { en: "murder (noun)", de: "der Mord" }, { en: "music", de: "die Musik" }, { en: "narrow", de: "eng / schmal" }, { en: "nature", de: "die Natur" }, { en: "neck", de: "der Hals / der Nacken" }, { en: "needle", de: "die Nadel" }, { en: "neighbor", de: "der Nachbar / die Nachbarin" }, { en: "network", de: "das Netzwerk" }, { en: "new", de: "neu" }, { en: "newspaper", de: "die Zeitung" }, { en: "nice", de: "nett / schön" }, { en: "night", de: "die Nacht" }, { en: "nine", de: "neun" }, { en: "nineteen", de: "neunzehn" }, { en: "ninety", de: "neunzig" }, { en: "no", de: "nein / kein" }, { en: "north", de: "der Norden" }, { en: "nose", de: "die Nase" }, { en: "note (on paper)", de: "die Notiz" }, { en: "November", de: "November" }, { en: "nuclear", de: "nuklear / Kern-" }, { en: "number", de: "die Zahl / die Nummer" }, { en: "ocean", de: "der Ozean / das Meer" }, { en: "October", de: "Oktober" }, { en: "office", de: "das Büro" }, { en: "oil", de: "das Öl" }, { en: "old (not new)", de: "alt" }, { en: "old (not young)", de: "alt" }, { en: "one", de: "eins / ein" }, { en: "open (verb)", de: "öffnen / aufmachen" }, { en: "orange (color)", de: "orange" }, { en: "orange (food)", de: "die Orange" }, { en: "outside", de: "außen / draußen" }, { en: "page", de: "die Seite" }, { en: "pain", de: "der Schmerz" }, { en: "paint", de: "malen / streichen" }, { en: "pants", de: "die Hose" }, { en: "paper", de: "das Papier" }, { en: "parent", de: "der Elternteil" }, { en: "park (location)", de: "der Park" }, { en: "pass (verb)", de: "bestehen / vorbeifahren" }, { en: "patient (noun)", de: "der Patient / die Patientin" }, { en: "pattern", de: "das Muster" }, { en: "pay (verb)", de: "bezahlen" }, { en: "peace", de: "der Frieden" }, { en: "pen", de: "der Kugelschreiber / der Stift" }, { en: "pencil", de: "der Bleistift" }, { en: "person", de: "die Person" }, { en: "photograph", de: "das Foto / die Fotografie" }, { en: "piece", de: "das Stück" }, { en: "pig", de: "das Schwein" }, { en: "pink", de: "rosa / pink" }, { en: "plane", de: "das Flugzeug" }, { en: "plant (noun)", de: "die Pflanze" }, { en: "plastic", de: "das Plastik / der Kunststoff" }, { en: "plate", de: "der Teller" }, { en: "play (verb)", de: "spielen" }, { en: "player", de: "der Spieler / die Spielerin" }, { en: "pocket", de: "die Tasche" }, { en: "poison (noun)", de: "das Gift" }, { en: "police", de: "die Polizei" }, { en: "pool", de: "das Schwimmbad / der Pool" }, { en: "poor", de: "arm" }, { en: "pork", de: "das Schweinefleisch" }, { en: "pound (weight)", de: "das Pfund" }, { en: "pray (verb)", de: "beten" }, { en: "president", de: "der Präsident" }, { en: "price", de: "der Preis" }, { en: "priest", de: "der Priester / der Pfarrer" }, { en: "prison", de: "das Gefängnis" }, { en: "program (computer)", de: "das Programm" }, { en: "pull (verb)", de: "ziehen" }, { en: "push (verb)", de: "drücken / schieben" }, { en: "queen", de: "die Königin" }, { en: "quiet", de: "leise / ruhig" }, { en: "race (ethnicity)", de: "die Rasse / die Ethnie" }, { en: "race (sport)", de: "das Rennen" }, { en: "radio", de: "das Radio" }, { en: "rain (noun)", de: "der Regen" }, { en: "red", de: "rot" }, { en: "religion", de: "die Religion" }, { en: "reporter", de: "der Reporter / die Reporterin" }, { en: "restaurant", de: "das Restaurant" }, { en: "rice", de: "der Reis" }, { en: "rich", de: "reich" }, { en: "right (direction)", de: "rechts" }, { en: "ring", de: "der Ring" }, { en: "river", de: "der Fluss" }, { en: "roof", de: "das Dach" }, { en: "room (in a house)", de: "das Zimmer" }, { en: "root", de: "die Wurzel" }, { en: "run (verb)", de: "laufen / rennen" }, { en: "sad", de: "traurig" }, { en: "salt", de: "das Salz" }, { en: "sand", de: "der Sand" }, { en: "Saturday", de: "Samstag" }, { en: "school", de: "die Schule" }, { en: "science", de: "die Wissenschaft" }, { en: "screen", de: "der Bildschirm" }, { en: "sea", de: "das Meer / die See" }, { en: "season", de: "die Jahreszeit" }, { en: "second (2nd)", de: "zweite(r/s)" }, { en: "second (time)", de: "die Sekunde" }, { en: "secretary", de: "der Sekretär / die Sekretärin" }, { en: "see (a bird)", de: "sehen" }, { en: "seed", de: "der Samen" }, { en: "sell (verb)", de: "verkaufen" }, { en: "September", de: "September" }, { en: "seven", de: "sieben" }, { en: "seventeen", de: "siebzehn" }, { en: "seventy", de: "siebzig" }, { en: "sex (gender)", de: "das Geschlecht" }, { en: "sex (the act)", de: "der Sex" }, { en: "shake (verb)", de: "schütteln" }, { en: "shallow", de: "flach / seicht" }, { en: "she", de: "sie" }, { en: "ship", de: "das Schiff" }, { en: "shirt", de: "das Hemd" }, { en: "shoes", de: "die Schuhe" }, { en: "shoot (a gun)", de: "schießen" }, { en: "short (not long)", de: "kurz" }, { en: "short (not tall)", de: "klein / niedrig" }, { en: "shoulder", de: "die Schulter" }, { en: "sick", de: "krank" }, { en: "side", de: "die Seite" }, { en: "sign (noun)", de: "das Schild / das Zeichen" }, { en: "sign (verb)", de: "unterschreiben / unterzeichnen" }, { en: "silver", de: "das Silber" }, { en: "sing (verb)", de: "singen" }, { en: "sister", de: "die Schwester" }, { en: "sit (verb)", de: "sitzen" }, { en: "six", de: "sechs" }, { en: "sixteen", de: "sechzehn" }, { en: "sixty", de: "sechzig" }, { en: "skin", de: "die Haut" }, { en: "skirt", de: "der Rock" }, { en: "sky", de: "der Himmel" }, { en: "sleep (verb)", de: "schlafen" }, { en: "slow", de: "langsam" }, { en: "small / little", de: "klein" }, { en: "smell (verb)", de: "riechen" }, { en: "smile (verb)", de: "lächeln" }, { en: "snow (noun)", de: "der Schnee" }, { en: "soap", de: "die Seife" }, { en: "soft", de: "weich" }, { en: "soil / earth", de: "die Erde / der Boden" }, { en: "soldier", de: "der Soldat / die Soldatin" }, { en: "son", de: "der Sohn" }, { en: "song", de: "das Lied" }, { en: "sound", de: "der Klang / das Geräusch" }, { en: "soup", de: "die Suppe" }, { en: "south", de: "der Süden" }, { en: "space (outer space)", de: "das Weltall / der Weltraum" }, { en: "speak / say (verb)", de: "sprechen / sagen" }, { en: "spoon", de: "der Löffel" }, { en: "sport", de: "der Sport" }, { en: "spring (season)", de: "der Frühling" }, { en: "square", de: "das Quadrat / der Platz" }, { en: "stain", de: "der Fleck" }, { en: "stand (verb)", de: "stehen" }, { en: "star", de: "der Stern" }, { en: "stone", de: "der Stein" }, { en: "stop (verb)", de: "aufhören / anhalten" }, { en: "store / shop", de: "das Geschäft / der Laden" }, { en: "straight", de: "gerade" }, { en: "street / road", de: "die Straße" }, { en: "strong", de: "stark" }, { en: "student", de: "der Student / der Schüler" }, { en: "sugar", de: "der Zucker" }, { en: "suit (noun)", de: "der Anzug" }, { en: "summer", de: "der Sommer" }, { en: "sun", de: "die Sonne" }, { en: "Sunday", de: "Sonntag" }, { en: "sweat (noun)", de: "der Schweiß" }, { en: "swim (verb)", de: "schwimmen" }, { en: "T-shirt", de: "das T-Shirt" }, { en: "table", de: "der Tisch" }, { en: "tall", de: "groß / hoch" }, { en: "taste (verb)", de: "schmecken / probieren" }, { en: "tea", de: "der Tee" }, { en: "teach (verb)", de: "unterrichten / lehren" }, { en: "teacher", de: "der Lehrer / die Lehrerin" }, { en: "team", de: "das Team / die Mannschaft" }, { en: "tear (drop)", de: "die Träne" }, { en: "technology", de: "die Technologie" }, { en: "telephone", de: "das Telefon" }, { en: "television", de: "der Fernseher / das Fernsehen" }, { en: "temperature", de: "die Temperatur" }, { en: "ten", de: "zehn" }, { en: "theater", de: "das Theater" }, { en: "they", de: "sie (Plural)" }, { en: "thick", de: "dick" }, { en: "thin", de: "dünn" }, { en: "think (verb)", de: "denken" }, { en: "third (3rd)", de: "dritte(r/s)" }, { en: "thirteen", de: "dreizehn" }, { en: "thirty", de: "dreißig" }, { en: "thousand", de: "tausend" }, { en: "three", de: "drei" }, { en: "throw (verb)", de: "werfen" }, { en: "Thursday", de: "Donnerstag" }, { en: "ticket (train)", de: "die Fahrkarte / das Ticket" }, { en: "tight", de: "eng / fest" }, { en: "time (noun)", de: "die Zeit" }, { en: "tire (of a car)", de: "der Reifen" }, { en: "toe", de: "der Zeh" }, { en: "tongue", de: "die Zunge" }, { en: "tool", de: "das Werkzeug" }, { en: "tooth", de: "der Zahn" }, { en: "top", de: "die Spitze / oben" }, { en: "touch (verb)", de: "berühren / anfassen" }, { en: "town", de: "die Stadt / der Ort" }, { en: "train (noun)", de: "der Zug" }, { en: "train station", de: "der Bahnhof" }, { en: "transportation", de: "der Transport / die Beförderung" }, { en: "tree", de: "der Baum" }, { en: "truck", de: "der Lastwagen / der LKW" }, { en: "Tuesday", de: "Dienstag" }, { en: "turn (verb)", de: "drehen / abbiegen" }, { en: "twelve", de: "zwölf" }, { en: "twenty", de: "zwanzig" }, { en: "twenty-one (etc.)", de: "einundzwanzig (usw.)" }, { en: "two", de: "zwei" }, { en: "ugly", de: "hässlich" }, { en: "university", de: "die Universität" }, { en: "up", de: "oben / nach oben" }, { en: "valley", de: "das Tal" }, { en: "verb", de: "das Verb" }, { en: "victim", de: "das Opfer" }, { en: "voice (noun)", de: "die Stimme" }, { en: "vowel", de: "der Vokal / der Selbstlaut" }, { en: "waiter", de: "der Kellner / die Kellnerin" }, { en: "wake up (verb)", de: "aufwachen" }, { en: "walk (verb)", de: "gehen / spazieren" }, { en: "wall", de: "die Wand / die Mauer" }, { en: "war", de: "der Krieg" }, { en: "warm (adjective)", de: "warm" }, { en: "wash (verb)", de: "waschen" }, { en: "watch (TV) (verb)", de: "fernsehen / ansehen" }, { en: "water (noun)", de: "das Wasser" }, { en: "wave (ocean)", de: "die Welle" }, { en: "we", de: "wir" }, { en: "weak", de: "schwach" }, { en: "wear (verb)", de: "tragen / anziehen" }, { en: "wedding", de: "die Hochzeit" }, { en: "Wednesday", de: "Mittwoch" }, { en: "week", de: "die Woche" }, { en: "weight", de: "das Gewicht" }, { en: "west", de: "der Westen" }, { en: "wet (adjective)", de: "nass" }, { en: "white", de: "weiß" }, { en: "wide", de: "breit" }, { en: "wife", de: "die Ehefrau / die Frau" }, { en: "win (verb)", de: "gewinnen" }, { en: "wind (noun)", de: "der Wind" }, { en: "window", de: "das Fenster" }, { en: "wine", de: "der Wein" }, { en: "wing", de: "der Flügel" }, { en: "winter", de: "der Winter" }, { en: "woman", de: "die Frau" }, { en: "wood", de: "das Holz" }, { en: "work (verb)", de: "arbeiten" }, { en: "world", de: "die Welt" }, { en: "write (verb)", de: "schreiben" }, { en: "yard", de: "der Hof / der Garten" }, { en: "year", de: "das Jahr" }, { en: "yellow", de: "gelb" }, { en: "yes", de: "ja" }, { en: "you (singular/plural)", de: "du / ihr / Sie" }, { en: "young", de: "jung" }, { en: "zero", de: "null" }];
+
+    function shuffle(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]] } return a; }
+    function norm(s) { return s.toLowerCase().trim().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss'); }
+    function check(inp, correct) { const i = norm(inp); const c = norm(correct); if (i === c) return true; const parts = correct.split(/[/,]/).map(p => norm(p.trim())); return parts.some(p => i === p || i === norm(p.replace(/^(der|die|das|sich)\s+/i, ''))); }
+
+    const GREEN = '#1D9E75', RED = '#E24B4A', BLUE = '#378ADD';
+    const btn = (bg, col) => ({ border: bg ? 'none' : '0.5px solid var(--border-strong)', background: bg || 'transparent', color: col || 'var(--text-primary)', borderRadius: 8, padding: '10px 18px', fontSize: 14, cursor: 'pointer', fontWeight: bg ? 500 : 400 });
+    const card = { background: 'var(--surface-2,#fff)', border: '0.5px solid var(--border,#e0e0e0)', borderRadius: 12, padding: '1.25rem' };
+    const wrap = { padding: '1.25rem 1rem', maxWidth: 640, margin: '0 auto' };
+    const metric = { background: 'var(--surface-1,#f5f5f3)', borderRadius: 8, padding: '12px', textAlign: 'center', flex: 1 };
+
+    function App() {
+      const [mode, setMode] = useState('menu');
+      const [deck, setDeck] = useState([]);
+      const [idx, setIdx] = useState(0);
+      const [flipped, setFlipped] = useState(false);
+      const [inp, setInp] = useState('');
+      const [result, setResult] = useState(null);
+      const [score, setScore] = useState({ c: 0, w: 0 });
+      const [missed, setMissed] = useState([]);
+      const [dir, setDir] = useState('en-de');
+      const [letter, setLetter] = useState('all');
+      const [search, setSearch] = useState('');
+      const [browse, setBrowse] = useState(false);
+      const inputRef = useRef(null);
+
+      const letters = ['all', ...[...new Set(WORDS.map(w => w.en[0].toUpperCase()))].sort()];
+      const filtered = WORDS.filter(w => letter === 'all' || w.en[0].toUpperCase() === letter);
+      const card = deck[idx];
+      const front = card ? (dir === 'en-de' ? card.en : card.de) : '';
+      const back = card ? (dir === 'en-de' ? card.de : card.en) : '';
+      const prog = deck.length ? Math.round(idx / deck.length * 100) : 0;
+      const pct = score.c + score.w > 0 ? Math.round(score.c / (score.c + score.w) * 100) : 0;
+
+      function start(m, src) { const d = shuffle(src || filtered); setDeck(d); setIdx(0); setFlipped(false); setInp(''); setResult(null); setScore({ c: 0, w: 0 }); setMissed([]); setMode(m); }
+
+      function nextCard(ok) {
+        if (ok === 'w') setMissed(l => [...l, card]);
+        setScore(s => ({ ...s, [ok === 'c' ? 'c' : 'w']: s[ok === 'c' ? 'c' : 'w'] + 1 }));
+        setFlipped(false); setInp(''); setResult(null);
+        if (idx + 1 >= deck.length) setMode('results');
+        else setIdx(i => i + 1);
+      }
+
+      function submit() {
+        if (!inp.trim()) return;
+        const ok = check(inp, back);
+        setResult(ok ? 'c' : 'w');
+        if (!ok) setMissed(l => [...l, card]);
+        setScore(s => ({ ...s, [ok ? 'c' : 'w']: s[ok ? 'c' : 'w'] + 1 }));
+      }
+
+      function handleKey(e) {
+        if (e.key === 'Enter') {
+          if (result) { if (idx + 1 >= deck.length) setMode('results'); else { setIdx(i => i + 1); setInp(''); setResult(null); } }
+          else submit();
+        }
+      }
+
+      useEffect(() => { if (mode === 'type' && inputRef.current) inputRef.current.focus(); }, [mode, idx]);
+
+      const browseList = WORDS.filter(w => { const q = search.toLowerCase(); return w.en.toLowerCase().includes(q) || w.de.toLowerCase().includes(q); });
+
+      if (mode === 'menu') return React.createElement('div', { style: wrap },
+        React.createElement('h2', { className: 'sr-only' }, '625 German vocabulary quiz'),
+        React.createElement('p', { style: { fontSize: 22, fontWeight: 500, margin: '0 0 2px' } }, '625 German words'),
+        React.createElement('p', { style: { fontSize: 14, color: 'var(--text-secondary)', margin: '0 0 1.25rem' } }, filtered.length + ' words selected · ' + WORDS.length + ' total'),
+        React.createElement('div', { style: { ...card, marginBottom: 14 } },
+          React.createElement('p', { style: { fontSize: 13, color: 'var(--text-secondary)', marginBottom: 10 } }, 'Filter by letter'),
+          React.createElement('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 5 } },
+            letters.map(l => React.createElement('button', { key: l, onClick: () => setLetter(l), style: { fontSize: 12, padding: '3px 10px', borderRadius: 20, border: letter === l ? 'none' : '0.5px solid var(--border-strong)', background: letter === l ? GREEN : 'transparent', color: letter === l ? '#fff' : 'var(--text-secondary)', cursor: 'pointer' } }, l === 'all' ? 'All' : l))
+          )
+        ),
+        React.createElement('div', { style: { ...card, marginBottom: 14 } },
+          React.createElement('p', { style: { fontSize: 13, color: 'var(--text-secondary)', marginBottom: 10 } }, 'Direction'),
+          React.createElement('div', { style: { display: 'flex', gap: 8 } },
+            React.createElement('button', { onClick: () => setDir('en-de'), style: { ...btn(dir === 'en-de' ? GREEN : null, dir === 'en-de' ? '#fff' : null), flex: 1 } }, 'English → German'),
+            React.createElement('button', { onClick: () => setDir('de-en'), style: { ...btn(dir === 'de-en' ? GREEN : null, dir === 'de-en' ? '#fff' : null), flex: 1 } }, 'German → English')
+          )
+        ),
+        React.createElement('div', { style: { display: 'flex', gap: 10, marginBottom: 12 } },
+          React.createElement('button', { onClick: () => start('flashcard'), style: { ...btn(BLUE, '#fff'), flex: 1 } }, '⧉ Flashcards'),
+          React.createElement('button', { onClick: () => start('type'), style: { ...btn(GREEN, '#fff'), flex: 1 } }, '⌨ Type answers')
+        ),
+        missed.length > 0 && React.createElement('button', { onClick: () => start('flashcard', missed), style: { ...btn(RED, '#fff'), width: '100%', marginBottom: 10 } }, '↩ Retry missed (' + missed.length + ')'),
+        React.createElement('button', { onClick: () => setBrowse(b => !b), style: { ...btn(null), width: '100%', marginBottom: 14 } }, browse ? 'Hide word list' : 'Browse all ' + WORDS.length + ' words'),
+        browse && React.createElement('div', { style: card },
+          React.createElement('input', { style: { width: '100%', padding: '9px 12px', fontSize: 13, border: '0.5px solid var(--border-strong)', borderRadius: 8, background: 'var(--surface-2)', color: 'var(--text-primary)', marginBottom: 10 }, placeholder: 'Search English or German...', value: search, onChange: e => setSearch(e.target.value) }),
+          React.createElement('div', { style: { maxHeight: 340, overflowY: 'auto' } },
+            browseList.map((w, i) => React.createElement('div', { key: i, style: { display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '0.5px solid var(--border)', fontSize: 13 } },
+              React.createElement('span', { style: { color: 'var(--text-primary)' } }, '  ' + w.en),
+              React.createElement('span', { style: { color: GREEN, fontWeight: 500 } }, w.de)
+            ))
+          )
+        )
+      );
+
+      if (mode === 'flashcard' && card) return React.createElement('div', { style: wrap },
+        React.createElement('div', { style: { display: 'flex', justifyContent: 'space-between', marginBottom: 6 } },
+          React.createElement('span', { style: { fontSize: 13, color: 'var(--text-muted)' } }, (idx + 1) + ' / ' + deck.length),
+          React.createElement('div', { style: { display: 'flex', gap: 14 } },
+            React.createElement('span', { style: { fontSize: 13, color: GREEN } }, '✓ ' + score.c),
+            React.createElement('span', { style: { fontSize: 13, color: RED } }, '✗ ' + score.w)
+          )
+        ),
+        React.createElement('div', { style: { height: 4, borderRadius: 2, background: 'var(--surface-1)', marginBottom: 14, overflow: 'hidden' } },
+          React.createElement('div', { style: { height: '100%', borderRadius: 2, background: GREEN, width: prog + '%', transition: 'width 0.3s' } })
+        ),
+        React.createElement('div', { className: 'flip-card', onClick: () => setFlipped(f => !f), style: { ...card, minHeight: 180, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', marginBottom: 14 } },
+          React.createElement('span', { style: { fontSize: 11, color: 'var(--text-muted)', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 6 } }, flipped ? (dir === 'en-de' ? 'German' : 'English') : (dir === 'en-de' ? 'English' : 'German')),
+          React.createElement('div', { style: { fontSize: 26, fontWeight: 500, textAlign: 'center', color: flipped ? GREEN : 'var(--text-primary)', margin: '8px 0' } }, flipped ? back : front),
+          !flipped && React.createElement('span', { style: { fontSize: 12, color: 'var(--text-muted)' } }, 'tap to reveal')
+        ),
+        flipped
+          ? React.createElement('div', { style: { display: 'flex', gap: 10 } },
+            React.createElement('button', { onClick: () => nextCard('w'), style: { ...btn(RED, '#fff'), flex: 1 } }, '✗ Didn\'t know'),
+            React.createElement('button', { onClick: () => nextCard('c'), style: { ...btn(GREEN, '#fff'), flex: 1 } }, '✓ Knew it')
+          )
+          : React.createElement('div', { style: { display: 'flex', gap: 10 } },
+            React.createElement('button', { onClick: () => setMode('menu'), style: { ...btn(null), flex: 1 } }, '← Menu'),
+            React.createElement('button', { onClick: () => nextCard('skip'), style: { ...btn(null), flex: 1 } }, 'Skip →')
+          )
+      );
+
+      if (mode === 'type' && card) return React.createElement('div', { style: wrap },
+        React.createElement('div', { style: { display: 'flex', justifyContent: 'space-between', marginBottom: 6 } },
+          React.createElement('span', { style: { fontSize: 13, color: 'var(--text-muted)' } }, (idx + 1) + ' / ' + deck.length),
+          React.createElement('div', { style: { display: 'flex', gap: 14 } },
+            React.createElement('span', { style: { fontSize: 13, color: GREEN } }, '✓ ' + score.c),
+            React.createElement('span', { style: { fontSize: 13, color: RED } }, '✗ ' + score.w)
+          )
+        ),
+        React.createElement('div', { style: { height: 4, borderRadius: 2, background: 'var(--surface-1)', marginBottom: 14, overflow: 'hidden' } },
+          React.createElement('div', { style: { height: '100%', borderRadius: 2, background: GREEN, width: prog + '%', transition: 'width 0.3s' } })
+        ),
+        React.createElement('div', { style: { ...card, marginBottom: 12, minHeight: 120, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' } },
+          React.createElement('span', { style: { fontSize: 11, color: 'var(--text-muted)', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 6 } }, dir === 'en-de' ? 'English → German' : 'German → English'),
+          React.createElement('div', { style: { fontSize: 26, fontWeight: 500, textAlign: 'center' } }, front)
+        ),
+        React.createElement('input', { ref: inputRef, style: { width: '100%', fontSize: 18, padding: '12px 14px', border: '0.5px solid ' + (result === 'c' ? GREEN : result === 'w' ? RED : 'var(--border-strong)'), borderRadius: 8, background: 'var(--surface-2)', color: 'var(--text-primary)', marginBottom: 10 }, value: inp, onChange: e => setInp(e.target.value), onKeyDown: handleKey, placeholder: dir === 'en-de' ? 'Type German translation...' : 'Type English translation...', disabled: !!result }),
+        result && React.createElement('div', { style: { ...card, marginBottom: 10, borderColor: result === 'c' ? GREEN : RED, background: result === 'c' ? 'rgba(29,158,117,0.06)' : 'rgba(226,75,74,0.06)' } },
+          result === 'c'
+            ? React.createElement('span', { style: { color: GREEN, fontWeight: 500 } }, '✓ Correct!')
+            : React.createElement('span', null, React.createElement('span', { style: { color: RED, fontWeight: 500 } }, '✗ Answer: '), React.createElement('span', { style: { fontWeight: 500 } }, back)),
+          React.createElement('p', { style: { fontSize: 12, color: 'var(--text-muted)', margin: '4px 0 0' } }, 'Press Enter to continue')
+        ),
+        !result
+          ? React.createElement('div', { style: { display: 'flex', gap: 10 } },
+            React.createElement('button', { onClick: () => setMode('menu'), style: { ...btn(null), flex: 1 } }, '← Menu'),
+            React.createElement('button', { onClick: submit, style: { ...btn(BLUE, '#fff'), flex: 1 } }, 'Check')
+          )
+          : React.createElement('button', { onClick: () => { if (idx + 1 >= deck.length) setMode('results'); else { setIdx(i => i + 1); setInp(''); setResult(null); } }, style: { ...btn(BLUE, '#fff'), width: '100%' } }, 'Next →')
+      );
+
+      if (mode === 'results') return React.createElement('div', { style: wrap },
+        React.createElement('p', { style: { fontSize: 22, fontWeight: 500, margin: '0 0 2px' } }, 'Round complete'),
+        React.createElement('p', { style: { fontSize: 14, color: 'var(--text-secondary)', margin: '0 0 1.25rem' } }, deck.length + ' cards done'),
+        React.createElement('div', { style: { display: 'flex', gap: 10, marginBottom: 18 } },
+          React.createElement('div', { style: metric }, React.createElement('p', { style: { fontSize: 28, fontWeight: 500, color: GREEN, margin: 0 } }, score.c), React.createElement('p', { style: { fontSize: 12, color: 'var(--text-muted)', margin: 0 } }, 'correct')),
+          React.createElement('div', { style: metric }, React.createElement('p', { style: { fontSize: 28, fontWeight: 500, color: RED, margin: 0 } }, score.w), React.createElement('p', { style: { fontSize: 12, color: 'var(--text-muted)', margin: 0 } }, 'missed')),
+          React.createElement('div', { style: metric }, React.createElement('p', { style: { fontSize: 28, fontWeight: 500, margin: 0 } }, pct + '%'), React.createElement('p', { style: { fontSize: 12, color: 'var(--text-muted)', margin: 0 } }, 'score'))
+        ),
+        missed.length > 0 && React.createElement('div', { style: { ...card, marginBottom: 14 } },
+          React.createElement('p', { style: { fontSize: 13, fontWeight: 500, color: 'var(--text-secondary)', marginBottom: 10 } }, 'Missed words'),
+          React.createElement('div', { style: { maxHeight: 260, overflowY: 'auto' } },
+            missed.map((w, i) => React.createElement('div', { key: i, style: { display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '0.5px solid var(--border)', fontSize: 13 } },
+              React.createElement('span', null, w.en),
+              React.createElement('span', { style: { color: RED, fontWeight: 500 } }, w.de)
+            ))
+          )
+        ),
+        React.createElement('div', { style: { display: 'flex', gap: 10, flexWrap: 'wrap' } },
+          React.createElement('button', { onClick: () => setMode('menu'), style: { ...btn(null), flex: 1 } }, '← Menu'),
+          missed.length > 0 && React.createElement('button', { onClick: () => start('flashcard', missed), style: { ...btn(RED, '#fff'), flex: 1 } }, 'Retry missed (' + missed.length + ')'),
+          React.createElement('button', { onClick: () => start('flashcard'), style: { ...btn(BLUE, '#fff'), flex: 1 } }, 'Restart')
+        )
+      );
+
+      return null;
+    }
+    ReactDOM.render(React.createElement(App), document.getElementById('root'));
+  </script>
+</body>
+
+</html>
