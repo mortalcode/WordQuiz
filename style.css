@@ -1,0 +1,48 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans, system-ui);
+  background: transparent;
+  background-color: beige;
+  color: var(--text-primary, #1a1a1a);
+  font-size: 25px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input {
+  font-family: inherit;
+  outline: none;
+}
+
+input:focus {
+  box-shadow: 0 0 0 2px rgba(55, 138, 221, 0.3);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong, #ccc);
+  border-radius: 3px;
+}
+
+.flip-card {
+  transition: background 0.15s;
+}
+
+.flip-card:hover {
+  background: var(--surface-1, #f5f5f3) !important;
+}
